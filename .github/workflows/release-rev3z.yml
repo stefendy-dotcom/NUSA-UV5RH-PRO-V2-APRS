@@ -1,0 +1,37 @@
+name: Publish NUSA GS REV3Z Release
+
+# Manual trigger only: Actions -> "Publish NUSA GS REV3Z Release" -> Run workflow
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify firmware file
+        run: |
+          F=NUSA_UV5RH_BOARDV1_REV3Z_GNSS_GU_AUTO_ACK_GS_TEST.dat
+          test -f "$F"
+          test -f REV3Z_NOTES.md
+          test "$(stat -c %s "$F")" = "409680"
+          test "$(sha256sum "$F" | awk '{print $1}')" = "390ffad16308458f0801e02ed526c7e5cc2cce8e8a892abe09a7c75816756983"
+
+      - name: Create or update REV3Z release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=NUSA_UV5RH_BOARDV1_REV3Z_GNSS_GU_AUTO_ACK_GS_TEST.dat
+          TITLE="NUSA UV-5RM / UV-5RH Board V1 APRS REV3Z / NUSA GS (TEST)"
+          if gh release view REV3Z >/dev/null 2>&1; then
+            echo "Release REV3Z exists; updating asset and notes."
+            gh release upload REV3Z "$F" --clobber
+            gh release edit REV3Z --title "$TITLE" --notes-file REV3Z_NOTES.md --latest=false
+          else
+            gh release create REV3Z "$F" --target main --title "$TITLE" --notes-file REV3Z_NOTES.md --latest=false
+          fi
