@@ -31,7 +31,7 @@ jobs:
           if gh release view REV3Z >/dev/null 2>&1; then
             echo "Release REV3Z exists; updating asset and notes."
             gh release upload REV3Z "$F" --clobber
-            gh release edit REV3Z --title "$TITLE" --notes-file REV3Z_NOTES.md --latest=false
+            gh release edit REV3Z --title "$TITLE" --notes-file REV3Z_NOTES.md --latest
           else
-            gh release create REV3Z "$F" --target main --title "$TITLE" --notes-file REV3Z_NOTES.md --latest=false
+            gh release create REV3Z "$F" --target main --title "$TITLE" --notes-file REV3Z_NOTES.md --latest
           fi
