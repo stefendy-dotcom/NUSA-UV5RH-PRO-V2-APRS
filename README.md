@@ -7,8 +7,9 @@ Custom APRS firmware project for **Baofeng UV-5RM / UV-5RH Board V1 and tested B
 | Hardware board | Firmware to use | Current status |
 |---|---|---|
 | **UV-5RM / UV-5RH Board V1** | **REV3B CLEAN / NUSA 3B** | Current clean APRS Message release; preserves the successful REV3A receive logic and includes the matching clean codeplug |
-| **UV-5RM / UV-5RH Board V1** | **REV4D / NUSA TJ** *(TEST)* | Latest feature/test release (not yet tested on a radio): **receive time in the APRS List**, two screen themes (Navy / Day), demodulator for de-emphasised audio; includes everything from REV3Z |
-| **UV-5RM / UV-5RH Board V1** | **REV3Z / NUSA GS** *(TEST)* | Previous feature/test release (ACK field-confirmed): new AX.25 modem (bit-correction, FX.25 RX), iGate third-party unwrap, **automatic APRS message ACK** |
+| **UV-5RM / UV-5RH Board V1** | **REV4G / NUSA TM** *(TEST)* | Latest feature/test release (radar screen opens on a radio; rest not yet radio-tested): **APRS radar screen**, boot-picture colour fix, Fixed Beacon fix, plus everything from REV4D and REV3Z |
+| **UV-5RM / UV-5RH Board V1** | **REV4D / NUSA TJ** *(TEST)* | Previous feature/test release (not yet tested on a radio): **receive time in the APRS List**, two screen themes (Navy / Day), demodulator for de-emphasised audio; includes everything from REV3Z; boot picture is black and white (fixed in REV4G) |
+| **UV-5RM / UV-5RH Board V1** | **REV3Z / NUSA GS** *(TEST)* | Older feature/test release (ACK field-confirmed): new AX.25 modem (bit-correction, FX.25 RX), iGate third-party unwrap, **automatic APRS message ACK** |
 | **UV-5RM / UV-5RH Board V2** | **REV2K** | Current known-working choice for Board V2 based on field testing |
 
 > **Important:** “Board V1 / Board V2” means the **hardware board revision**. This is different from the **V2.0.9 firmware family** name.
@@ -22,8 +23,9 @@ Custom APRS firmware project for **Baofeng UV-5RM / UV-5RH Board V1 and tested B
 | Revisi hardware | Firmware yang digunakan | Status saat ini |
 |---|---|---|
 | **UV-5RM / UV-5RH Board V1** | **REV3B CLEAN / NUSA 3B** | Rilis APRS Message clean saat ini; mempertahankan logic RX REV3A yang berhasil diuji dan disertai codeplug clean yang sesuai |
-| **UV-5RM / UV-5RH Board V1** | **REV4D / NUSA TJ** *(TEST)* | Rilis fitur/uji terbaru (belum diuji di radio): **jam penerimaan di APRS List**, dua tema layar (Navy / Day), demodulator untuk audio de-emphasis; mencakup semua fitur REV3Z |
-| **UV-5RM / UV-5RH Board V1** | **REV3Z / NUSA GS** *(TEST)* | Rilis fitur/uji sebelumnya (ACK terbukti di radio): modem AX.25 baru (koreksi bit, FX.25 RX), pembongkaran third-party iGate, **ACK pesan APRS otomatis** |
+| **UV-5RM / UV-5RH Board V1** | **REV4G / NUSA TM** *(TEST)* | Rilis fitur/uji terbaru (layar radar sudah terbuka di radio; sisanya belum diuji di radio): **layar radar APRS**, perbaikan warna gambar boot, perbaikan Fixed Beacon, plus semua fitur REV4D dan REV3Z |
+| **UV-5RM / UV-5RH Board V1** | **REV4D / NUSA TJ** *(TEST)* | Rilis fitur/uji sebelumnya (belum diuji di radio): **jam penerimaan di APRS List**, dua tema layar (Navy / Day), demodulator untuk audio de-emphasis; mencakup semua fitur REV3Z; gambar boot hitam-putih (diperbaiki di REV4G) |
+| **UV-5RM / UV-5RH Board V1** | **REV3Z / NUSA GS** *(TEST)* | Rilis fitur/uji lama (ACK terbukti di radio): modem AX.25 baru (koreksi bit, FX.25 RX), pembongkaran third-party iGate, **ACK pesan APRS otomatis** |
 | **UV-5RM / UV-5RH Board V2** | **REV2K** | Pilihan yang saat ini diketahui bekerja pada Board V2 berdasarkan pengujian lapangan |
 
 > **Penting:** “Board V1 / Board V2” adalah **revisi hardware/PCB**, bukan nama keluarga firmware **V2.0.9**.
@@ -36,8 +38,9 @@ Current firmware files:
 
 - `NUSA_UV5RH_BOARDV1_REV3B_CLEAN_APRS_MESSAGE.dat` — current **Board V1 REV3B CLEAN / NUSA 3B** APRS Message firmware
 - `NUSA_REV3B_BOARDV1_CLEAN_SAFE.xlc` — matching **clean Board V1 codeplug** recommended for REV3B
-- `NUSA_UV5RH_BOARDV1_REV4D_GNSS_GU_TIMESTAMP_TJ_TEST.dat` — latest **Board V1 feature/test release** / NUSA TJ (receive time in APRS List, two themes)
-- `NUSA_UV5RH_BOARDV1_REV3Z_GNSS_GU_AUTO_ACK_GS_TEST.dat` — previous **Board V1 feature/test release** / NUSA GS (automatic message ACK, field-confirmed)
+- `NUSA_UV5RH_BOARDV1_REV4G_GNSS_GU_BEACONFIX_TM_TEST.dat` — latest **Board V1 feature/test release** / NUSA TM (APRS radar screen, Fixed Beacon fix)
+- `NUSA_UV5RH_BOARDV1_REV4D_GNSS_GU_TIMESTAMP_TJ_TEST.dat` — previous **Board V1 feature/test release** / NUSA TJ (receive time in APRS List, two themes)
+- `NUSA_UV5RH_BOARDV1_REV3Z_GNSS_GU_AUTO_ACK_GS_TEST.dat` — older **Board V1 feature/test release** / NUSA GS (automatic message ACK, field-confirmed)
 - `NUSA_UV5RH_PRO_V2_REV2K_APRS_PACKET_DETAIL.dat` — current known-working choice for **Board V2** and stable APRS packet-detail baseline
 - `NUSA_UV5RH_PRO_V2_REV2R_APRS_CTRL_FIX_BOARDV1.dat` — **Board V1 baseline/recovery** / NUSA 2R
 - `NUSA_UV5RH_BOARDV1_REV2V_MANUAL_BEACON_OEM_QUEUE.dat` — latest field-tested **Board V1 feature release** / NUSA 2V
@@ -57,7 +60,21 @@ The functional REV3A logic retained by REV3B displayed APRS Message bodies of **
 
 See `REV3B_NOTES.md` and `REV3B_CODEPLUG.md` for bilingual details and checksums.
 
-## Latest Board V1 feature/test release: REV4D / NUSA TJ
+## Latest Board V1 feature/test release: REV4G / NUSA TM
+
+REV4G / NUSA TM is a **TEST** build on top of REV4D / NUSA TJ and REV3Z / NUSA GS (all earlier features stay, including the automatic APRS message ACK). It adds:
+
+- **APRS radar screen** — main screen: long Back → GPS position / compass screen, long Back again → radar of the heard stations (UP/DOWN zoom 2–500 km, OK next station, Back exit). With **Fixed Beacon** the fixed coordinates are used (no GPS lock needed); with **GPS Beacon** a GPS fix is required.
+- **Boot-picture colour fix** — REV4D showed the boot picture in black and white (fixed in the emulator).
+- **Fixed Beacon fix** — an unreleased intermediate test build (REV4F) broke the Fixed Beacon (PTT stuck, no AFSK) because the radar code overwrote a routine that formats the fixed coordinates; REV4G restores it byte-for-byte (checked in the emulator up to the DAC output with Direwolf).
+
+![Radar screen, Navy and Day themes (emulator render)](docs/rev4g/rev4g_radar_both_themes.png)
+
+**Status:** the radar screen has been seen to open on the author's radio; the rest of this build is **not yet confirmed on a radio**. The screenshots are emulator renders with sample stations, not photos. See `REV4G_NOTES.md` for bilingual details, limitations and checksums, and `CHANGELOG_GU_to_TM_id.md` for the build history (Indonesian).
+
+**Indonesia:** REV4G / NUSA TM adalah build **TEST** di atas REV4D / NUSA TJ dan REV3Z / NUSA GS dengan **layar radar APRS** (tekan lama Back di layar utama → layar posisi GPS/kompas, tekan lama lagi → radar), perbaikan warna gambar boot, dan perbaikan **Fixed Beacon** (build uji perantara REV4F yang tidak dirilis membuat PTT macet). Layar radar sudah terlihat terbuka di radio pembuat; sisanya **belum dikonfirmasi di radio**, dan gambar adalah render emulator. Detail dan checksum ada di `REV4G_NOTES.md`.
+
+## Previous Board V1 feature/test release: REV4D / NUSA TJ
 
 REV4D / NUSA TJ is a **TEST** build on top of REV3Z / NUSA GS (all REV3Z features stay, including the automatic APRS message ACK). It adds:
 
@@ -71,7 +88,7 @@ REV4D / NUSA TJ is a **TEST** build on top of REV3Z / NUSA GS (all REV3Z feature
 
 **Indonesia:** REV4D / NUSA TJ adalah build **TEST** di atas REV3Z / NUSA GS dengan jam penerimaan paket di APRS List (dari GPS, hanya saat GPS fix), dua tema layar, perbaikan latar dual watch, dan demodulator untuk audio de-emphasis. **Belum diuji di radio**; gambar adalah render emulator. Detail dan checksum ada di `REV4D_NOTES.md`.
 
-## Previous Board V1 feature/test release: REV3Z / NUSA GS
+## Older Board V1 feature/test release: REV3Z / NUSA GS
 
 REV3Z / NUSA GS is a **TEST** build on the NUSA GNSS/digipeater-control line (not derived from REV3B). It adds:
 
@@ -230,6 +247,9 @@ Firmware custom bersifat eksperimental dan proses flashing dilakukan dengan risi
 - `NUSA_REV3B_BOARDV1_CLEAN_SAFE.xlc` — matching clean codeplug for REV3B
 - `REV3B_NOTES.md` — REV3B bilingual release notes
 - `REV3B_CODEPLUG.md` — clean-codeplug explanation and baseline settings
+- `NUSA_UV5RH_BOARDV1_REV4G_GNSS_GU_BEACONFIX_TM_TEST.dat` — Board V1 REV4G feature/test firmware / display `NUSA TM`
+- `REV4G_NOTES.md` — REV4G / NUSA TM bilingual release notes (with screenshots in `docs/rev4g/`)
+- `CHANGELOG_GU_to_TM_id.md` — build history from the base file to TM (Indonesian)
 - `NUSA_UV5RH_BOARDV1_REV4D_GNSS_GU_TIMESTAMP_TJ_TEST.dat` — Board V1 REV4D feature/test firmware / display `NUSA TJ`
 - `REV4D_NOTES.md` — REV4D / NUSA TJ bilingual release notes (with screenshots in `docs/rev4d/`)
 - `CHANGELOG_GU_to_TJ_id.md` — build history from the base file to TJ (Indonesian)
@@ -243,7 +263,7 @@ Firmware custom bersifat eksperimental dan proses flashing dilakukan dengan risi
 
 ## Project status
 
-**Board V1 current clean release: REV3B CLEAN / NUSA 3B.** Use the supplied `NUSA_REV3B_BOARDV1_CLEAN_SAFE.xlc` codeplug for first testing. **Board V1 latest feature/test release: REV4D / NUSA TJ** (receive time in APRS List, two themes; not yet tested on a radio). **Previous feature/test release: REV3Z / NUSA GS** (automatic APRS message ACK, field-confirmed). **Board V2 remains on REV2K.**
+**Board V1 current clean release: REV3B CLEAN / NUSA 3B.** Use the supplied `NUSA_REV3B_BOARDV1_CLEAN_SAFE.xlc` codeplug for first testing. **Board V1 latest feature/test release: REV4G / NUSA TM** (APRS radar screen, Fixed Beacon fix; radar screen seen opening on a radio, rest not yet radio-tested). **Previous: REV4D / NUSA TJ** (receive time in APRS List, two themes). **Older: REV3Z / NUSA GS** (automatic APRS message ACK, field-confirmed). **Board V2 remains on REV2K.**
 
 REV2K is kept as the **stable APRS packet-detail baseline**. New experimental features should be developed in separate revisions so that this build remains available as a recovery/reference point.
 
