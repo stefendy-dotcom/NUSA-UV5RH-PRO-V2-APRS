@@ -1,0 +1,39 @@
+name: Publish NUSA TN REV4H Release
+
+# Manual trigger only: Actions -> "Publish NUSA TN REV4H Release" -> Run workflow
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify firmware file
+        run: |
+          F=NUSA_UV5RH_BOARDV1_REV4H_GNSS_GU_ONEPAGE_TN_TEST.dat
+          test -f "$F"
+          test -f REV4H_NOTES.md
+          test "$(stat -c %s "$F")" = "409680"
+          test "$(sha256sum "$F" | awk '{print $1}')" = "6e14b123a67fe669ee59293a34c7fe228d752abd0bce4b5cc16e534d8215008e"
+          test -f docs/rev4h/rev4h_photo_radio.jpg
+          test -f docs/rev4h/rev4h_before_after_emulator.png
+
+      - name: Create or update REV4H release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=NUSA_UV5RH_BOARDV1_REV4H_GNSS_GU_ONEPAGE_TN_TEST.dat
+          TITLE="NUSA UV-5RM / UV-5RH Board V1 APRS REV4H / NUSA TN (TEST)"
+          if gh release view REV4H >/dev/null 2>&1; then
+            echo "Release REV4H exists; updating asset and notes."
+            gh release upload REV4H "$F" --clobber
+            gh release edit REV4H --title "$TITLE" --notes-file REV4H_NOTES.md --latest
+          else
+            gh release create REV4H "$F" --target main --title "$TITLE" --notes-file REV4H_NOTES.md --latest
+          fi
